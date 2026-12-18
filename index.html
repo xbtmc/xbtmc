@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XBTMC | Podpisanie regulaminu</title>
+<style>
+:root{--bg:#070b14;--panel:#101827;--panel2:#0c1422;--line:#24364e;--blue:#58a6ff;--text:#edf4ff;--muted:#9aabc1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#142b49 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:28px 20px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:10px 0 22px}
+.logo{font-weight:900;letter-spacing:4px;font-size:25px}.logo span{color:var(--blue)}.tag{color:var(--muted);font-size:12px;letter-spacing:2px}
+.hero{padding:42px 0 28px}.eyebrow{color:var(--blue);font-weight:700;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:10px 0}.hero p{max-width:700px;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 55px #0005}.card h2{margin:0 0 14px;font-size:19px}
+.pdf{width:100%;height:760px;border:1px solid var(--line);border-radius:10px;background:#fff}.hint{color:var(--muted);font-size:13px;margin:12px 0 0}
+label{display:block;font-size:13px;color:#cbd8e8;margin:15px 0 6px}input:not([type=checkbox]){width:100%;background:#080f1b;border:1px solid #30445e;border-radius:10px;padding:13px;color:var(--text);font:inherit;outline:none}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #58a6ff22}.check{display:flex;gap:10px;align-items:flex-start;color:#cbd8e8;font-size:13px;margin:18px 0}.check input{margin-top:4px;accent-color:var(--blue)}
+button{width:100%;border:0;border-radius:11px;padding:14px;background:linear-gradient(90deg,#287bd4,#56a8ff);color:#06101e;font-weight:800;font-size:15px;cursor:pointer}
+.status{margin-top:12px;font-size:13px;color:var(--muted);min-height:22px}.contact{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.contact a{color:var(--blue);text-decoration:none}
+.foot{color:#71839b;font-size:12px;text-align:center;margin-top:28px}.hidden{position:absolute;width:1px;height:1px;left:-10000px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.pdf{height:620px}.top{align-items:flex-start;flex-direction:column}}
+</style></head><body><main class="wrap">
+<header class="top"><div class="logo">XB<span>T</span>MC</div><div class="tag">OFICJALNY DOKUMENT • EKIPA</div></header>
+<section class="hero"><div class="eyebrow">FORMULARZ CZŁONKA EKIPY</div><h1>Regulamin i<br>oświadczenie</h1><p>Przeczytaj dokument poniżej. Jeśli akceptujesz zasady, uzupełnij dane i złóż podpis elektroniczny.</p></section>
+<section class="grid"><div class="card"><h2>Treść dokumentu</h2><iframe class="pdf" src="regulamin_xbtmc.pdf" title="Regulamin XBTMC"></iframe><p class="hint">Możesz też <a href="regulamin_xbtmc.pdf" style="color:var(--blue)" target="_blank">otworzyć PDF w nowej karcie</a>.</p></div>
+<div class="card"><h2>Złóż podpis</h2>
+<!-- Po wdrożeniu Apps Script wklej adres Web App do action poniżej. -->
+<form id="signForm" method="post" target="submitFrame" action="https://script.google.com/macros/s/AKfycbxvxRXSDblQVaLNVmyY23Pvmp5heEL4uzOCCKVY52HZEWFIcuS_FOQ09oToubTpg1P7/exec">
+<label for="name">Imię i nazwisko</label><input id="name" name="name" required maxlength="100" placeholder="Wpisz imię i nazwisko">
+<label for="nick">Nick / pseudonim (opcjonalnie)</label><input id="nick" name="nick" maxlength="40" placeholder="Twój nick na XBTMC">
+<label for="signature">Podpis elektroniczny</label><input id="signature" name="signature" required maxlength="100" placeholder="Wpisz imię i nazwisko jako podpis">
+<label class="check"><input type="checkbox" name="accept" value="TAK" required><span>Potwierdzam, że zapoznałem/am się z regulaminem i akceptuję jego zasady.</span></label>
+<button id="send" type="submit">Wyślij podpis</button><div class="status" id="status" aria-live="polite"></div></form>
+<iframe name="submitFrame" id="submitFrame" class="hidden" title="Wysyłanie formularza"></iframe>
+<div class="contact"><strong>Kontakt XBTMC</strong><br>Discord: <a href="https://dc.gg/xbtmc" target="_blank" rel="noopener">dc.gg/xbtmc</a><br>E-mail: <a href="mailto:xbtmc.pomoc@gmail.com">xbtmc.pomoc@gmail.com</a></div>
+</div></section><div class="foot">XBTMC • Formularz podpisu regulaminu</div></main>
+<script>
+const form=document.getElementById('signForm'),frame=document.getElementById('submitFrame'),status=document.getElementById('status'),send=document.getElementById('send');
+let submitted=false;
+form.addEventListener('submit',()=>{submitted=true;send.disabled=true;status.textContent='Wysyłanie podpisu…'});
+frame.addEventListener('load',()=>{if(!submitted)return;status.textContent='Formularz został przekazany. Jeśli dane były poprawne, wiadomość powinna dotrzeć na e-mail XBTMC.';form.reset();send.disabled=false;submitted=false;});
+</script></body></html>
